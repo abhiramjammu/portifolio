@@ -266,6 +266,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Touch devices: tap a video to play / pause (no hover on phones)
+    if (window.matchMedia('(hover: none)').matches) {
+        document.querySelectorAll('.video-container').forEach(container => {
+            container.addEventListener('click', (e) => {
+                if (e.target.closest('.volume-btn')) return;
+                const v = container.querySelector('video');
+                if (!v) return;
+                if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.load(); }
+                if (v.paused) {
+                    document.querySelectorAll('video').forEach(o => { if (o !== v) o.pause(); });
+                    v.play().catch(() => {});
+                } else { v.pause(); }
+            });
+        });
+    }
+
     // ----------------------------------------------------
     // 3.5 AUTO-SCROLL LOGIC
     // ----------------------------------------------------
